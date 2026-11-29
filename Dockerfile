@@ -37,4 +37,4 @@ RUN useradd --create-home --shell /usr/sbin/nologin appuser \
 USER appuser
 EXPOSE 8000
 
-CMD ["python", "-c", "import os, uvicorn; uvicorn.run('backend.app.main:app', host='0.0.0.0', port=int(os.getenv('PORT', '8000')))"]
+CMD ["python", "-m", "backend.app.server"]
