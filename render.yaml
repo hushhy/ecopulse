@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: ecopulse
+    runtime: python
+    buildCommand: |
+      pip install -r requirements.txt
+      cd frontend && npm ci && npm run build
+    startCommand: uvicorn backend.app.main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: APP_NAME
+        value: EcoPulse
+      - key: VERIFICATION_MODE
+        value: zero_api_key
+      - key: TELEGRAM_POLLING_ENABLED
+        value: "true"
+      - key: TELEGRAM_BOT_TOKEN
+        sync: false

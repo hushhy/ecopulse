@@ -1,0 +1,338 @@
+{
+  "dataset_summary": {
+    "total_resolved_loans": 4494,
+    "countries_in_loans": 81,
+    "countries_in_macro": 217,
+    "sectors": [
+      "Agriculture",
+      "Arts",
+      "Clean Energy",
+      "Clothing",
+      "Construction",
+      "Education",
+      "Entertainment",
+      "Food",
+      "Health",
+      "Housing",
+      "Manufacturing",
+      "Personal Use",
+      "Retail",
+      "Reuse & Recycle",
+      "Sanitation & Hygiene",
+      "Services",
+      "Transportation",
+      "Water",
+      "Wholesale"
+    ],
+    "sources": [
+      "World Bank Global Findex (source=28, updated through 2024/2025)",
+      "IMF Financial Access Survey (FAS) & World Bank WDI / WBES Aggregates",
+      "UN SDG 12 Official Statistics API (12.2.1, 12.3.1, 12.5.1)",
+      "Kiva Live GraphQL API (resolved paid/expired/defaulted loans only)",
+      "FAO Food Loss & Waste (FLW) Commodity Retail/Storage Spoilage Baselines"
+    ]
+  },
+  "model_1_finance": {
+    "task_name": "Model 1: Formal Finance Qualification",
+    "target_col": "finance_qualified",
+    "train_rows": 3819,
+    "test_rows": 675,
+    "split": "85/15 stratified",
+    "positive_rate_pct": 60.06,
+    "winner": "XGBoost",
+    "winner_calibrated_roc_auc": 0.8513,
+    "winner_calibrated_brier": 0.1526,
+    "confusion_matrix": [
+      [
+        200,
+        70
+      ],
+      [
+        71,
+        334
+      ]
+    ],
+    "leaderboard": [
+      {
+        "algorithm": "XGBoost",
+        "roc_auc": 0.8476,
+        "pr_auc": 0.8885,
+        "f1": 0.8036,
+        "balanced_accuracy": 0.7765,
+        "precision": 0.8428,
+        "recall": 0.7679,
+        "brier_score": 0.1585
+      },
+      {
+        "algorithm": "Random Forest",
+        "roc_auc": 0.8461,
+        "pr_auc": 0.8899,
+        "f1": 0.799,
+        "balanced_accuracy": 0.7698,
+        "precision": 0.8356,
+        "recall": 0.7654,
+        "brier_score": 0.1601
+      },
+      {
+        "algorithm": "HistGradientBoosting",
+        "roc_auc": 0.8414,
+        "pr_auc": 0.8796,
+        "f1": 0.8056,
+        "balanced_accuracy": 0.7741,
+        "precision": 0.8355,
+        "recall": 0.7778,
+        "brier_score": 0.1618
+      },
+      {
+        "algorithm": "LightGBM",
+        "roc_auc": 0.8407,
+        "pr_auc": 0.8816,
+        "f1": 0.7892,
+        "balanced_accuracy": 0.7568,
+        "precision": 0.8231,
+        "recall": 0.758,
+        "brier_score": 0.162
+      },
+      {
+        "algorithm": "Logistic Regression",
+        "roc_auc": 0.8043,
+        "pr_auc": 0.8675,
+        "f1": 0.7745,
+        "balanced_accuracy": 0.7346,
+        "precision": 0.8,
+        "recall": 0.7506,
+        "brier_score": 0.1834
+      }
+    ],
+    "top_shap_features": [
+      {
+        "feature": "loan_amount_usd",
+        "label": "Loan Size (USD)",
+        "importance": 0.2198
+      },
+      {
+        "feature": "term_months",
+        "label": "Repayment Term (Months)",
+        "importance": 0.1856
+      },
+      {
+        "feature": "sector",
+        "label": "Business Sector",
+        "importance": 0.1436
+      },
+      {
+        "feature": "female_ratio",
+        "label": "Female Borrower Share",
+        "importance": 0.0763
+      },
+      {
+        "feature": "partner_loans_posted",
+        "label": "Partner Scale (Loans)",
+        "importance": 0.07
+      },
+      {
+        "feature": "loan_to_gdp_pc",
+        "label": "Loan-to-GDP Affordability Ratio",
+        "importance": 0.0493
+      },
+      {
+        "feature": "monthly_installment_est",
+        "label": "Est. Monthly Installment",
+        "importance": 0.045
+      },
+      {
+        "feature": "imf_branches_per_100k",
+        "label": "Bank Branches / 100k Adults",
+        "importance": 0.0351
+      },
+      {
+        "feature": "partner_default_rate",
+        "label": "Partner Historical Default",
+        "importance": 0.024
+      },
+      {
+        "feature": "partner_risk_rating",
+        "label": "Partner Credit Rating",
+        "importance": 0.0176
+      }
+    ],
+    "num_features_used": [
+      "loan_amount_usd",
+      "term_months",
+      "borrower_count",
+      "is_individual",
+      "female_ratio",
+      "loan_to_gdp_pc",
+      "monthly_installment_est",
+      "loan_per_borrower",
+      "partner_risk_rating",
+      "partner_arrears_rate",
+      "partner_default_rate",
+      "partner_loans_posted",
+      "findex_formal_borrow_pct",
+      "findex_formal_or_mob_borrow_pct",
+      "imf_branches_per_100k",
+      "gdp_per_capita",
+      "mobile_subs_per_100",
+      "internet_users_pct",
+      "digital_readiness_index"
+    ],
+    "cat_features_used": [
+      "sector",
+      "repayment_interval",
+      "region",
+      "income_level"
+    ]
+  },
+  "model_2_sdg12": {
+    "task_name": "Model 2: SDG 12 Sustainable Potential",
+    "target_col": "sdg12_sustainable",
+    "train_rows": 3819,
+    "test_rows": 675,
+    "split": "85/15 stratified",
+    "positive_rate_pct": 18.4,
+    "winner": "XGBoost",
+    "winner_calibrated_roc_auc": 0.8166,
+    "winner_calibrated_brier": 0.1096,
+    "confusion_matrix": [
+      [
+        539,
+        12
+      ],
+      [
+        81,
+        43
+      ]
+    ],
+    "leaderboard": [
+      {
+        "algorithm": "XGBoost",
+        "roc_auc": 0.8179,
+        "pr_auc": 0.6233,
+        "f1": 0.5455,
+        "balanced_accuracy": 0.7383,
+        "precision": 0.4815,
+        "recall": 0.629,
+        "brier_score": 0.142
+      },
+      {
+        "algorithm": "Random Forest",
+        "roc_auc": 0.8149,
+        "pr_auc": 0.6023,
+        "f1": 0.5344,
+        "balanced_accuracy": 0.7144,
+        "precision": 0.5366,
+        "recall": 0.5323,
+        "brier_score": 0.1424
+      },
+      {
+        "algorithm": "Logistic Regression",
+        "roc_auc": 0.8081,
+        "pr_auc": 0.556,
+        "f1": 0.5333,
+        "balanced_accuracy": 0.7416,
+        "precision": 0.4398,
+        "recall": 0.6774,
+        "brier_score": 0.1724
+      },
+      {
+        "algorithm": "LightGBM",
+        "roc_auc": 0.8064,
+        "pr_auc": 0.5938,
+        "f1": 0.4895,
+        "balanced_accuracy": 0.6988,
+        "precision": 0.4321,
+        "recall": 0.5645,
+        "brier_score": 0.1383
+      },
+      {
+        "algorithm": "HistGradientBoosting",
+        "roc_auc": 0.8055,
+        "pr_auc": 0.6006,
+        "f1": 0.5193,
+        "balanced_accuracy": 0.7194,
+        "precision": 0.4596,
+        "recall": 0.5968,
+        "brier_score": 0.1451
+      }
+    ],
+    "top_shap_features": [
+      {
+        "feature": "sector",
+        "label": "Business Sector",
+        "importance": 0.4297
+      },
+      {
+        "feature": "term_months",
+        "label": "Repayment Term (Months)",
+        "importance": 0.0873
+      },
+      {
+        "feature": "loan_to_gdp_pc",
+        "label": "Loan-to-GDP Affordability Ratio",
+        "importance": 0.0559
+      },
+      {
+        "feature": "female_ratio",
+        "label": "Female Borrower Share",
+        "importance": 0.0485
+      },
+      {
+        "feature": "monthly_installment_est",
+        "label": "Est. Monthly Installment",
+        "importance": 0.0478
+      },
+      {
+        "feature": "loan_per_borrower",
+        "label": "Loan Per Borrower",
+        "importance": 0.0448
+      },
+      {
+        "feature": "repayment_interval",
+        "label": "Repayment Cadence",
+        "importance": 0.0378
+      },
+      {
+        "feature": "loan_amount_usd",
+        "label": "Loan Size (USD)",
+        "importance": 0.0359
+      },
+      {
+        "feature": "agri_gdp_pct",
+        "label": "Agriculture Share of GDP",
+        "importance": 0.0311
+      },
+      {
+        "feature": "borrower_count",
+        "label": "Group / Borrower Count",
+        "importance": 0.0254
+      }
+    ],
+    "num_features_used": [
+      "loan_amount_usd",
+      "term_months",
+      "borrower_count",
+      "is_individual",
+      "female_ratio",
+      "loan_to_gdp_pc",
+      "monthly_installment_est",
+      "loan_per_borrower",
+      "gdp_per_capita",
+      "electricity_access_pct",
+      "clean_cooking_access_pct",
+      "clean_cooking_gap_pct",
+      "renewable_energy_pct",
+      "agri_gdp_pct",
+      "rural_pop_pct",
+      "co2_per_capita",
+      "sdg12_food_waste_hh_kg_pc",
+      "sdg12_ewaste_recycling_pct"
+    ],
+    "cat_features_used": [
+      "sector",
+      "repayment_interval",
+      "region",
+      "income_level"
+    ]
+  }
+}
