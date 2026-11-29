@@ -1,0 +1,21 @@
+# Never copy secrets, local DBs, virtualenvs, or heavy non-runtime files into Docker images
+.git
+.env
+.env.local
+.venv
+venv
+__pycache__
+*.py[cod]
+.pytest_cache
+frontend/node_modules
+frontend/dist
+frontend/.vite
+*.tsbuildinfo
+backend/data/runtime.db
+backend/data/uploads
+data/raw
+docs
+tests
+scripts
+assets
+.DS_Store
