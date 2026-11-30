@@ -1,4 +1,4 @@
-"""Central configuration for EcoPulse (UX/DX/AX single source of truth)."""
+"""Central configuration for EcoPulse."""
 
 from __future__ import annotations
 

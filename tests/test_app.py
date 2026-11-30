@@ -1,4 +1,4 @@
-"""End-to-end automated tests for ML models, 4-layer Zero-API-Key verification, Option A, and API."""
+"""End-to-end automated tests for ML models, 4-layer verification, green upgrade math, and API."""
 
 from __future__ import annotations
 

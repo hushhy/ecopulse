@@ -1,5 +1,5 @@
 """
-4-Layer Zero-API-Key Automated Verification & Option A Diagnostic Engine.
+4-Layer Zero-API-Key Automated Verification & Green Upgrade Diagnostic Engine.
 
 Layers:
   1. Digital Rails (Direct-to-Vendor OEM payout / Mobile-Money reference ID)
@@ -388,7 +388,7 @@ def diagnose_option_a_upgrade(
     has_active_upgrade: bool,
 ) -> dict[str, Any]:
     """
-    Option A Core Engine: Diagnoses the seller's #1 verified waste leak and structures
+    Diagnoses the seller's #1 verified waste leak and structures
     a Direct-to-Vendor Green Upgrade Loan repaid directly from avoided spoilage & fuel.
     """
     baselines = load_fao_baselines()

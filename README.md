@@ -87,7 +87,7 @@ Model 2 strictly excludes `activity`, green `tags`, and loan descriptions to pre
 - **ML Pipeline & Reproducible Notebook:** `ml/fetch_data.py`, `ml/train_models.py`, `ml/notebooks/ecopulse_ml_benchmarks.ipynb`
 - **Automated Tests:** `tests/test_app.py` (7 end-to-end verification, ML, Telegram, and security tests)
 - **Architecture & Security Guide:** [docs/ARCHITECTURE_AND_SECURITY.md](docs/ARCHITECTURE_AND_SECURITY.md)
-- **Pitch Deck (12 Slides, PDF):** [docs/EcoPulse_Team_RDM_Pitch_Deck.pdf](docs/EcoPulse_Team_RDM_Pitch_Deck.pdf)
+- **Pitch Deck (10 Slides, PDF):** [docs/EcoPulse_Team_RDM_Pitch_Deck.pdf](docs/EcoPulse_Team_RDM_Pitch_Deck.pdf)
 - **Demo Video Transcript:** [docs/DEMO_TRANSCRIPT.md](docs/DEMO_TRANSCRIPT.md)
 
 ---

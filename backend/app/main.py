@@ -160,7 +160,7 @@ async def lifespan(_app: FastAPI):
 
 app = FastAPI(
     title=f"{APP_NAME} API",
-    description="Verified SDG 12 Green Credit Underwriting, 4-Layer Anti-Fraud & Option A Diagnostic Upgrade Engine",
+    description="Verified SDG 12 Green Credit Underwriting, 4-Layer Anti-Fraud & Green Equipment Upgrade Engine",
     version="1.0.0",
     lifespan=lifespan,
 )
@@ -409,7 +409,7 @@ async def review_flagged_log(log_id: int, req: OfficerReviewRequest) -> dict[str
 
 @app.post("/api/sellers/{seller_id}/approve-upgrade")
 async def approve_option_a_upgrade(seller_id: int) -> dict[str, Any]:
-    """Option A Hero Payoff: Approve closed-loop Direct-to-Vendor Green Upgrade Loan."""
+    """Approve a closed-loop Direct-to-Vendor Green Equipment Upgrade Loan."""
     seller_full = get_seller(seller_id)
     diag = seller_full["option_a_diagnosis"]
     suffix = "".join(random.choices(string.digits, k=4))

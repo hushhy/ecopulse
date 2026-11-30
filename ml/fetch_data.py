@@ -1,5 +1,5 @@
 """
-Reproducible data-acquisition pipeline for EcoPulse (Path A+).
+Reproducible data-acquisition pipeline for EcoPulse.
 
 Fetches 100% real public multi-country data from official APIs:
 1. World Bank Global Findex (source=28, through 2024/2025)
@@ -484,7 +484,7 @@ def build_kiva_loans_dataset(country_df: pd.DataFrame, target_unique: int = 4500
 def save_fao_spoilage_baselines() -> pd.DataFrame:
     """
     Published FAO Food Loss & Waste (FLW) retail/market & storage loss bands
-    by perishable commodity (used by the Zero-API-Key Telegram Anomaly & Option A Engine).
+    by perishable commodity (used by the Telegram Anomaly & Green Upgrade Engine).
     """
     records = [
         ("tomatoes", "Fresh Produce / Vegetables", 12.0, 24.0, 38.0, "Solar Cold Box (60L)", 320, 62.0, 1.4),
@@ -518,7 +518,7 @@ def save_fao_spoilage_baselines() -> pd.DataFrame:
 
 
 def main() -> None:
-    print("=== EcoPulse Data Acquisition Pipeline (Path A+) ===")
+    print("=== EcoPulse Data Acquisition Pipeline ===")
     country_df = build_country_macro_table()
     build_kiva_loans_dataset(country_df, target_unique=4500)
     save_fao_spoilage_baselines()
