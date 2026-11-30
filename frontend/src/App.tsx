@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useState } from 'react';
 import { api } from './api';
+import { AnalyticsView } from './components/AnalyticsView';
 import { NewSellerModal } from './components/NewSellerModal';
 import { UnderwritingView } from './components/UnderwritingView';
 import type { CommodityBaseline, HealthResponse, Seller } from './types';
 
 export default function App() {
+  const [tab, setTab] = useState<'sellers' | 'analytics'>('sellers');
   const [health, setHealth] = useState<HealthResponse | null>(null);
   const [sellers, setSellers] = useState<Seller[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -72,6 +74,31 @@ export default function App() {
               {appName}
             </span>
           </div>
+
+          <nav className="inline-flex items-center rounded-xl border border-zinc-200/80 bg-zinc-50 p-1 text-xs font-medium">
+            <button
+              type="button"
+              onClick={() => setTab('sellers')}
+              className={`rounded-lg px-3.5 py-1.5 transition-colors ${
+                tab === 'sellers'
+                  ? 'bg-white text-zinc-900 shadow-xs border border-zinc-200/70'
+                  : 'text-zinc-500 hover:text-zinc-900'
+              }`}
+            >
+              Sellers
+            </button>
+            <button
+              type="button"
+              onClick={() => setTab('analytics')}
+              className={`rounded-lg px-3.5 py-1.5 transition-colors ${
+                tab === 'analytics'
+                  ? 'bg-white text-zinc-900 shadow-xs border border-zinc-200/70'
+                  : 'text-zinc-500 hover:text-zinc-900'
+              }`}
+            >
+              Analytics
+            </button>
+          </nav>
         </div>
       </header>
 
@@ -83,6 +110,14 @@ export default function App() {
 
       {loading ? (
         <div className="flex-1 flex items-center justify-center text-sm text-zinc-500">Loading cases…</div>
+      ) : tab === 'analytics' ? (
+        <AnalyticsView
+          sellers={sellers}
+          onInspectSeller={(id) => {
+            setSelectedId(id);
+            setTab('sellers');
+          }}
+        />
       ) : (
         <UnderwritingView
           sellers={sellers}

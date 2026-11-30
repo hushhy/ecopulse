@@ -8,7 +8,7 @@
   <img src="assets/ecopulse_logo.png" alt="EcoPulse Logo" width="72" />
 </p>
 
-EcoPulse is a green equipment loan platform for small market sellers and households. Sellers sign up and send daily sales, waste logs, and payment proofs in Telegram (`@rdm_ecopulse_bot`). Lenders review verified proofs and machine learning scores in one clean web page. When a lender approves a loan, EcoPulse pays the clean equipment supplier directly.
+EcoPulse is a green equipment loan platform for small market sellers and households. Sellers sign up and send daily sales, waste logs, and payment proofs in Telegram (`@rdm_ecopulse_bot`). Lenders review verified proofs, machine learning scores, and live projected impact and profit analytics in one clean web app. When a lender approves a loan, EcoPulse pays the clean equipment supplier directly.
 
 ---
 
@@ -81,8 +81,9 @@ Model 2 strictly excludes `activity`, green `tags`, and loan descriptions to pre
 
 ## 5. Project Structure and Documentation
 
-- **Backend API & Telegram Bot:** `backend/app/main.py`, `backend/app/telegram_bot.py`, `backend/app/verification.py`, `backend/app/ml_service.py`, `backend/app/database.py`
-- **Web App (React + TypeScript + Tailwind):** `frontend/src/App.tsx`, `frontend/src/components/UnderwritingView.tsx`, `frontend/src/components/NewSellerModal.tsx`
+- **Backend API & Telegram Bot:** `backend/app/main.py`, `backend/app/server.py`, `backend/app/telegram_bot.py`, `backend/app/verification.py`, `backend/app/ml_service.py`, `backend/app/database.py`
+- **Web App (React + TypeScript + Tailwind):** `frontend/src/App.tsx`, `frontend/src/components/UnderwritingView.tsx`, `frontend/src/components/AnalyticsView.tsx`, `frontend/src/components/NewSellerModal.tsx`
+- **Cloud Deployment:** `Dockerfile`, `.dockerignore`, `requirements-prod.txt`, `railway.json`, `render.yaml`
 - **ML Pipeline & Reproducible Notebook:** `ml/fetch_data.py`, `ml/train_models.py`, `ml/notebooks/ecopulse_ml_benchmarks.ipynb`
 - **Automated Tests:** `tests/test_app.py` (7 end-to-end verification, ML, Telegram, and security tests)
 - **Architecture & Security Guide:** [docs/ARCHITECTURE_AND_SECURITY.md](docs/ARCHITECTURE_AND_SECURITY.md)

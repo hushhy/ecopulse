@@ -40,7 +40,8 @@ All live sellers, proof logs, and active signup sessions are stored locally in S
 
 EcoPulse applies these security controls across code, storage, and deployment:
 
-- **Secrets stay out of Git:** `.env`, `backend/data/runtime.db`, and `backend/data/uploads/` are listed in `.gitignore`. Only `.env.example` with placeholder text is committed.
+- **Secrets stay out of Git and Docker:** `.env`, `backend/data/runtime.db`, and `backend/data/uploads/` are listed in both `.gitignore` and `.dockerignore`. Only `.env.example` with placeholder text is committed.
+- **Non-root container runtime:** The multi-stage `Dockerfile` builds the React app in Node 20 and runs the Python 3.11 server as a non-root user (`appuser`) via `python -m backend.app.server`.
 - **Token redaction in logs:** If a Telegram network call fails, `_safe_err()` in `backend/app/telegram_bot.py` removes `TELEGRAM_BOT_TOKEN` before writing any warning to server logs.
 - **No SQL injection:** All database queries use parameterized `?` placeholders. Dynamic column updates in `PATCH /api/sellers/{seller_id}` also check an explicit `ALLOWED_SELLER_UPDATE_COLS` whitelist.
 - **Path traversal protection:** The SPA static file route resolves every requested path against `FRONTEND_DIST_DIR` and blocks any path outside `frontend/dist`.
