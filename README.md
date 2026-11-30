@@ -88,7 +88,7 @@ Model 2 strictly excludes `activity`, green `tags`, and loan descriptions to pre
 - **Automated Tests:** `tests/test_app.py` (7 end-to-end verification, ML, Telegram, and security tests)
 - **Architecture & Security Guide:** [docs/ARCHITECTURE_AND_SECURITY.md](docs/ARCHITECTURE_AND_SECURITY.md)
 - **Pitch Deck (12 Slides, PDF):** [docs/EcoPulse_Team_RDM_Pitch_Deck.pdf](docs/EcoPulse_Team_RDM_Pitch_Deck.pdf)
-- **Demo Video (HD MP4, 2.37 MB):** [docs/EcoPulse_Team_RDM_Demo.mp4](docs/EcoPulse_Team_RDM_Demo.mp4)
+- **Demo Video Transcript:** [docs/DEMO_TRANSCRIPT.md](docs/DEMO_TRANSCRIPT.md)
 
 ---
 

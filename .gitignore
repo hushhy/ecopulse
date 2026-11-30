@@ -20,9 +20,10 @@ frontend/.vite/
 *.tsbuildinfo
 npm-debug.log*
 
-# Local runtime DB & uploads
+# Local runtime DB, uploads & demo video binaries
 backend/data/runtime.db
 backend/data/uploads/
+docs/*.mp4
 *.sqlite3
 
 # macOS / IDE
