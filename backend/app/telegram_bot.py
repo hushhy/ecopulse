@@ -299,8 +299,8 @@ def process_seller_log(
                 f"Est. savings: <b>${diag['projected_monthly_savings_usd']:.0f}/mo</b> vs payment <b>${diag['monthly_installment_usd']:.0f}/mo</b>."
             )
 
-        # Plain-text version for the web simulator banner (strips simple HTML tags)
-        plain_reply = re.sub(r"<[^>]+>", "", reply_html)
+        # Plain-text version for API callers (strips HTML tags and unescapes entities)
+        plain_reply = html.unescape(re.sub(r"<[^>]+>", "", reply_html))
 
         return {
             "log_id": log_id,

@@ -102,7 +102,7 @@ export const UnderwritingView: React.FC<Props> = ({
 }) => {
   const [filter, setFilter] = useState<'all' | 'flagged' | 'funded'>('all');
   const [chatText, setChatText] = useState('');
-  const [lastBotReply, setLastBotReply] = useState<{ text: string; status: string } | null>(null);
+  const [inputHint, setInputHint] = useState<string | null>(null);
   const [busyAction, setBusyAction] = useState<string | null>(null);
   const [receiptClickCount, setReceiptClickCount] = useState(0);
 
@@ -114,7 +114,7 @@ export const UnderwritingView: React.FC<Props> = ({
 
   if (selectedSeller && prevSellerId !== selectedSeller.id) {
     setPrevSellerId(selectedSeller.id);
-    setLastBotReply(null);
+    setInputHint(null);
     setOpenPanel('none');
     setOpenTestMenu(false);
   }
@@ -145,7 +145,7 @@ export const UnderwritingView: React.FC<Props> = ({
     setBusyAction(label);
     try {
       const outcome = await onSendTelegram(selectedSeller.id, payload);
-      setLastBotReply({ text: outcome.bot_reply, status: outcome.verification_status });
+      setInputHint(outcome.verification_status === 'UNRECOGNIZED' ? outcome.summary : null);
     } finally {
       setBusyAction(null);
     }
@@ -163,14 +163,14 @@ export const UnderwritingView: React.FC<Props> = ({
     const file = e.target.files?.[0];
     if (!file || !selectedSeller) return;
     setBusyAction('upload');
+    setInputHint(null);
     try {
-      const outcome = await onUploadReceipt(
+      await onUploadReceipt(
         selectedSeller.id,
         file,
         `Uploaded receipt photo: ${file.name}`,
         'ColdHubs Solar Storage',
       );
-      setLastBotReply({ text: outcome.bot_reply, status: outcome.verification_status });
     } finally {
       setBusyAction(null);
       if (fileInputRef.current) fileInputRef.current.value = '';
@@ -673,16 +673,8 @@ export const UnderwritingView: React.FC<Props> = ({
                   </button>
                 </form>
 
-                {lastBotReply && (
-                  <div
-                    className={`mt-3 rounded-xl border px-4 py-3 text-sm whitespace-pre-line leading-relaxed ${
-                      lastBotReply.status === 'AUTO_VERIFIED'
-                        ? 'border-emerald-200 bg-emerald-50/70 text-emerald-950'
-                        : 'border-rose-200 bg-rose-50/70 text-rose-950'
-                    }`}
-                  >
-                    {lastBotReply.text}
-                  </div>
+                {inputHint && (
+                  <p className="mt-2.5 text-xs text-amber-700">{inputHint}</p>
                 )}
               </div>
 
