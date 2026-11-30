@@ -2,7 +2,7 @@
 
 **10Alytics Global Hackathon 2026 | Finance Track | UN SDG 12: Responsible Consumption and Production**
 
-**Team RDM:** Yusuf Moshood (Team Lead), Teslim Shittu, Hanif Ibrahim
+**Team RDM:** Yusuf Moshood, Teslim Shittu, Hanif Ibrahim
 
 <p align="left">
   <img src="assets/ecopulse_logo.png" alt="EcoPulse Logo" width="72" />
